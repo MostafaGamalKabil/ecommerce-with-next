@@ -1,8 +1,12 @@
+import next from 'next';
+import { revalidatePath } from 'next/cache';
 import React from 'react';
 
 
 async function getData() {
-  const res = await fetch("https://fakestoreapi.com/products")
+  await new Promise(resolve => setTimeout(resolve, 3000))
+
+  const res = await fetch("http://localhost:4000/products" , {next:{revalidate : 0}})
 
   if(!res.ok){
     throw new Error("Failed to fetch data")
@@ -23,7 +27,7 @@ const Products = async () => {
             return (
               <article title={item.title} key={item.id} className="card">
                 <a href="/pages/product-details.html">
-                  <img width={266} src={item.image} alt=""  />
+                  <img width={266} src={item.productImg} alt=""  />
                 </a>
                 <div style={{ width: "266px" }} className="content">
                   <h1 className="title">{item.title.slice(0 , 15)}...</h1>

@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import Footer from "../../components/footer/footer.jsx";
 import Header from "../../components/header/header.jsx";
 import Products from "./Products.jsx";
 import "./home.css";
+import Loading from "./loading.jsx";
 
 
 export default function Home() {
@@ -27,7 +29,10 @@ export default function Home() {
           <i className="fa-solid fa-check" />
           Recommended for you
         </h1>
-      <Products/>
+        
+     <Suspense fallback={<Loading/>}>
+       <Products/>
+     </Suspense>
       </main>
 
       <Footer />
