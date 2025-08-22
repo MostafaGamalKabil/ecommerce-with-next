@@ -1,5 +1,6 @@
 import next from 'next';
 import { revalidatePath } from 'next/cache';
+import Link from 'next/link';
 import React from 'react';
 
 
@@ -26,9 +27,9 @@ const Products = async () => {
           {data.map((item) => {
             return (
               <article title={item.title} key={item.id} className="card">
-                <a href="/pages/product-details.html">
+                <Link href={`/product-details/${item.id}`}>
                   <img width={266} src={item.productImg} alt=""  />
-                </a>
+                </Link>
                 <div style={{ width: "266px" }} className="content">
                   <h1 className="title">{item.title.slice(0 , 15)}...</h1>
                   <p className="description">
