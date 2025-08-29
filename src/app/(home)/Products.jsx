@@ -1,6 +1,10 @@
+import { faCartPlus } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import next from 'next';
 import { revalidatePath } from 'next/cache';
+import Image from 'next/image';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import React from 'react';
 
 
@@ -10,7 +14,7 @@ async function getData() {
   const res = await fetch("http://localhost:4000/products" , {next:{revalidate : 0}})
 
   if(!res.ok){
-    throw new Error("Failed to fetch data")
+    notFound()
   }
   return res.json()
 }
@@ -28,7 +32,7 @@ const Products = async () => {
             return (
               <article title={item.title} key={item.id} className="card">
                 <Link href={`/product-details/${item.id}`}>
-                  <img width={266} src={item.productImg} alt=""  />
+                  <Image width={266} height={260} quality={100} src={item.productImg} alt=""  />
                 </Link>
                 <div style={{ width: "266px" }} className="content">
                   <h1 className="title">{item.title.slice(0 , 15)}...</h1>
@@ -44,7 +48,8 @@ const Products = async () => {
                   >
                     <div className="price">$ {item.price}</div>
                     <button className="add-to-cart flex">
-                      <i className="fa-solid fa-cart-plus" />
+                                    <FontAwesomeIcon style={{ width: "1rem" }} icon={faCartPlus} />
+                      
                       Add To Cart
                     </button>
                   </div>
